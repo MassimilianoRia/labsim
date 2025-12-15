@@ -12,6 +12,7 @@ public class GUI extends JFrame {
     private final LogicsImpl logics;
     
     public GUI(int size) {
+        
         this.logics = new LogicsImpl(size);
 
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -29,11 +30,7 @@ public class GUI extends JFrame {
                 final var jb = (JButton) e.getSource();
                 logics.fire();
                 refresh();
-                if (logics.isOver()) {
-                    jb.setEnabled(false);
-                }
-                //oppure
-                //jb.setEnabled(!logics.isOver());
+                jb.setEnabled(!logics.isOver());
             }
         };
         
@@ -48,11 +45,13 @@ public class GUI extends JFrame {
             }
         }
 
+        // Initialize the grid.
         refresh();
 
         this.setVisible(true);
     }    
 
+    // Reads cell values ​​from logic and sets text accordingly.
     private void refresh() {
         for (int i=0; i<this.cells.size(); i++){
             for (int j=0; j<this.cells.get(i).size(); j++){

@@ -30,6 +30,7 @@ public class LogicsImpl {
                 final int up = this.cells.get(row-1).get(col);
                 if (current != 0 && Objects.equals(up, current)) {
                     this.cells.get(row).set(col, current + up);
+                    // Uses '0' as an empty position identifier.
                     this.cells.get(row-1).set(col, 0);
                     break;
                 }
@@ -38,6 +39,8 @@ public class LogicsImpl {
         this.gravity();
     }
 
+    /* By ensuring the fire() method has only one valid '0' among valid numbers, gravity() method loops 
+    through the column swapping each 0 with the value above it until it reaches the other '0's. */
     private void gravity() {
         for (int col = 0; col < this.cells.size(); col++) {
             for (int row = this.cells.size()-2; row > 0; row--) {
