@@ -9,7 +9,7 @@ import java.awt.event.*;
 public class GUI extends JFrame {
     
     private final List<List<JButton>> cells = new ArrayList<>();
-    private final LogicsImpl logics;
+    private final Logics logics;
     
     public GUI(int size) {
         

@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class LogicsImpl {
+public class LogicsImpl implements Logics {
 
     private final List<List<Integer>> cells;
 
@@ -19,10 +19,12 @@ public class LogicsImpl {
         }
     }
 
+    @Override
     public int getValue(final int i, final int j) {
         return this.cells.get(i).get(j);
     }
 
+    @Override
     public void fire() {
         for (int col = 0; col < this.cells.size(); col++) {
             for (int row = this.cells.size()-1; row > 0; row--) {
@@ -55,6 +57,7 @@ public class LogicsImpl {
         }       
     }
 
+    @Override
     public boolean isOver() {
         for (int col = 0; col < this.cells.size(); col++) {
             for (int row = this.cells.size()-1; row > 0; row--) {
